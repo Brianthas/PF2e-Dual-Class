@@ -128,15 +128,34 @@ function countedClasses(actor) {
  * of the character's picks.
  *
  * @param {ActorPF2e} actor
- * @returns {Set<string>}
+ * @returns {{skill: string, source: string, rank: number}[]}
  */
 function grantedByRules(actor) {
   const core = CONFIG.PF2E.skills ?? {};
   const granted = [];
-  /** The prepared rule instances, which can resolve a value expression; the stored rules cannot. */
+  /** Prefer prepared rules, which retain PF2e's ignored state and can resolve expressions. */
   const preparedRules = (item) => {
     const live = Array.isArray(item.rules) && item.rules.length ? item.rules : null;
     return live ?? item.system?.rules ?? [];
+  };
+  const applicableRule = (item, rule) => {
+    if (rule.ignored) return null;
+    try {
+      if (typeof rule.test !== "function") {
+        if (rule.predicate == null || (Array.isArray(rule.predicate) && rule.predicate.length === 0)) return rule;
+        // Use PF2e's rule model for stored predicates too: it resolves injected properties and
+        // adds parent-item roll options. Construct only this rule without re-preparing the item.
+        const ActiveEffectLike = game.pf2e?.RuleElements?.all?.ActiveEffectLike;
+        if (!ActiveEffectLike) return null;
+        rule = new ActiveEffectLike(foundry.utils.deepClone(rule), { parent: item, suppressWarnings: true });
+      }
+      // Match ActiveEffectLike's extra domains. A failed injection can also mark the rule ignored.
+      const passes = !rule.ignored && rule.test(actor.getRollOptions(rule.testDomains));
+      return passes && !rule.ignored ? rule : null;
+    } catch {
+      // An unevaluable predicate is not evidence of a grant.
+      return null;
+    }
   };
   /**
    * The rank a rule confers, as a number.
@@ -172,6 +191,8 @@ function grantedByRules(actor) {
   };
 
   for (const item of actor.items) {
+    // PF2e does not prepare rules on suppressed feats; don't bring them back from stored data.
+    if (item.suppressed) continue;
     for (const rule of preparedRules(item)) {
       if (rule.key !== "ActiveEffectLike" || typeof rule.path !== "string") continue;
 
@@ -207,10 +228,13 @@ function grantedByRules(actor) {
       // Lore rules name a lore slug rather than a core skill, and lores are not counted here.
       if (typeof slug !== "string" || !(slug in core)) continue;
 
+      const applicable = applicableRule(item, rule);
+      if (!applicable) continue;
+
       // One record per rule, not per skill. A rule that raises a rank the character already has is
       // worth a point exactly like one that trains a new skill: Skill Mastery's expert step costs
       // the same as a heritage's "become trained", and counting distinct skills loses it entirely.
-      granted.push({ skill: slug, source: item.name, rank: Math.max(1, conferredRank(rule)) });
+      granted.push({ skill: slug, source: item.name, rank: Math.max(1, conferredRank(applicable)) });
     }
   }
   return granted;
