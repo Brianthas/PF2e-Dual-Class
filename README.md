@@ -217,7 +217,9 @@ reallocate a duplicate "trained" to a skill of your choice rather than wasting i
 
 Granted skills are read from the rule that grants them, including the ones you answer yourself.
 Skilled Human and the Natural Skill ancestry feat leave the skill blank for you to pick; most
-dedications leave the whole target blank. Either way the panel reads your answer.
+dedications leave the whole target blank. Either way the panel reads your answer. A rule with a
+condition counts only while the condition holds: a kineticist's Wood Gate trains Survival only once
+you take its skill junction.
 
 **What it flags:**
 

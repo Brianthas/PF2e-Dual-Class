@@ -1,11 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.0.2
 
 - The Skill Proficiencies panel counted a rule that trains a skill even when its predicate was
   false, so an unselected kineticist skill junction read as a granted skill and the budget showed
   points unspent that were not there. Rules that are ignored, fail their predicate, or sit on a
   suppressed feat are no longer counted. (#1)
+- Verified against PF2e 8.7.2.
 
 ## 1.0.1
 
