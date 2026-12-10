@@ -247,8 +247,8 @@ Rank caps apply to Lores on the same gates as everything else, since a cap is ab
 ### GM grants
 
 **Grant a skill with an item and it is counted.** Anything the character holds that carries an
-`ActiveEffectLike` rule writing `system.skills.<skill>.rank` is read as a source, whatever kind of
-item it is: a feat, a class feature, a heritage, or an effect you build yourself and drop on the
+`ActiveEffectLike` rule writing `system.skills.<skill>.rank` is read as a source while the rule's
+predicate holds, whatever kind of item it is: a feat, a class feature, a heritage, or an effect you build yourself and drop on the
 sheet. The rank you write is the rank credited, so an effect granting expert adds two points to the
 budget and two to the spend, leaving unspent increases where they were.
 
