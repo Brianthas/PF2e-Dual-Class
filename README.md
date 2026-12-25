@@ -273,9 +273,9 @@ the current primary and leaves the other classes where they are.
 
 ## Compatibility
 
-Verified against Foundry v14 and Pathfinder 2e 8.4.1, 8.5.0, 8.5.1 and 8.6.1. The manifest declares 8.4.1 as the
-minimum rather than a lower version nobody has run it on; Pathfinder 2e 8.4.1 itself requires Foundry
-14.361, so there is no older combination to support.
+Verified against Foundry v14, up to 14.371, and Pathfinder 2e 8.4.1, 8.5.0, 8.5.1, 8.6.1 and 8.7.2.
+The manifest declares 8.4.1 as the minimum rather than a lower version nobody has run it on; Pathfinder
+2e 8.4.1 itself requires Foundry 14.361, so there is no older combination to support.
 
 Pathfinder 2e deletes a character's existing class whenever a new one is added, and there is no
 setting to turn that off. This module gets two classes onto one sheet by holding on to the class the

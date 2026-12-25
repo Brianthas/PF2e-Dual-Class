@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.3
+
+- Verified on Foundry 14.371 with PF2e 8.7.2. Checked in a live client: adding and removing a second
+  class, hit points, class DCs, both feat ladders, the skill count panel, the boosts window, and
+  stopping a player from levelling past 1st with one class. The manifest now names Foundry 14.371.
+  No module code changed.
+- The README says that skill rules a GM grants count while their predicate holds.
+
 ## 1.0.2
 
 - The Skill Proficiencies panel counted a rule that trains a skill even when its predicate was
